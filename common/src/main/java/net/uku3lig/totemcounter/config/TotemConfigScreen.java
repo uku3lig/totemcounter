@@ -1,7 +1,8 @@
 package net.uku3lig.totemcounter.config;
 
-import net.minecraft.client.gui.components.tabs.Tab;
+import net.minecraft.client.gui.components.tabs.MenuTabBar;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 import net.uku3lig.totemcounter.TotemCounter;
 import net.uku3lig.ukulib.config.option.CyclingOption;
 import net.uku3lig.ukulib.config.option.ScreenOpenButton;
@@ -16,15 +17,14 @@ public class TotemConfigScreen extends TabbedConfigScreen<TotemCounterConfig> {
     }
 
     @Override
-    protected Tab[] getTabs(TotemCounterConfig config) {
-        return new Tab[]{
-                new PopCounterTab(), new TotemDisplayTab(),
-        };
+    protected void addTabs(MenuTabBar.Builder builder, TotemCounterConfig config) {
+        builder.addTab(Component.translatable("totemcounter.config.pop"), new PopCounterTab());
+        builder.addTab(Component.translatable("totemcounter.config.display"), new TotemDisplayTab());
     }
 
     public class PopCounterTab extends ButtonTab<TotemCounterConfig> {
         public PopCounterTab() {
-            super("totemcounter.config.pop", TotemConfigScreen.this.manager);
+            super(TotemConfigScreen.this.manager);
         }
 
         @Override
@@ -41,7 +41,7 @@ public class TotemConfigScreen extends TabbedConfigScreen<TotemCounterConfig> {
 
     public class TotemDisplayTab extends ButtonTab<TotemCounterConfig> {
         public TotemDisplayTab() {
-            super("totemcounter.config.display", TotemConfigScreen.this.manager);
+            super(TotemConfigScreen.this.manager);
         }
 
         @Override

@@ -1,8 +1,8 @@
 package net.uku3lig.totemcounter.config;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.uku3lig.totemcounter.TotemCounter;
 import net.uku3lig.ukulib.config.screen.PositionSelectScreen;
@@ -29,7 +29,7 @@ public class DisplayPositionSelectScreen extends PositionSelectScreen {
     protected void draw(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, int x, int y) {
         graphics.pose().pushMatrix();
         if (TotemCounter.getManager().getConfig().isUseDefaultTotem()) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TotemCounter.DEFAULT_TOTEM, x, y, 0, 0, 16, 16, 16, 16);
+            graphics.blit(GuiPipeline.TEXTURED, TotemCounter.DEFAULT_TOTEM, x, y, 0, 0, 16, 16, 16, 16);
         } else {
             graphics.item(TotemCounter.TOTEM.create(), x, y);
         }

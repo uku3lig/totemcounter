@@ -18,10 +18,10 @@ import java.util.List;
 @Mixin(ChatComponent.class)
 public class MixinChatComponent {
     @Unique
-    private static final List<String> roundEndMessages = Arrays.asList("Winners:", "has won the round.", "has won the game!", "Winner: NONE!", "Match Complete");
+    private static final List<String> totemcounter$roundEndMessages = Arrays.asList("Winners:", "has won the round.", "has won the game!", "Winner: NONE!", "Match Complete");
 
     @Inject(method = "addMessage", at = @At("HEAD"))
     public void checkForDeath(Component contents, MessageSignature signature, GuiMessageSource source, GuiMessageTag tag, CallbackInfo ci) {
-        if (roundEndMessages.stream().anyMatch(m -> contents.getString().contains(m))) TotemCounter.getPops().clear();
+        if (totemcounter$roundEndMessages.stream().anyMatch(m -> contents.getString().contains(m))) TotemCounter.getPops().clear();
     }
 }
